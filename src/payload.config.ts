@@ -1,3 +1,4 @@
+import fs from 'fs'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
@@ -17,6 +18,13 @@ import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const dbUrl = process.env.VERCEL
+  ? 'file:/tmp/payload.db'
+  : (() => {
+      const dataDir = path.resolve(dirname, '../data')
+      if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true })
+      return 'file:./data/payload.db'
+    })()
 
 export default buildConfig({
   admin: {
@@ -35,7 +43,7 @@ export default buildConfig({
   },
   db: sqliteAdapter({
     client: {
-      url: 'file:./data/payload.db',
+      url: dbUrl,
     },
   }),
   secret: process.env.PAYLOAD_SECRET || 'karnataka-tourism-dev-secret-change-in-production',

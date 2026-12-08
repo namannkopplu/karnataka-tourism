@@ -107,15 +107,22 @@ function attractionView(value: Attraction): TourismAttraction | null {
 }
 
 export async function getTourismData(): Promise<TourismData> {
-  const payload = await getPayloadClient()
-  const [districts, categories, attractions] = await Promise.all([
-    payload.find({ collection: 'districts', limit: 100, sort: 'name', depth: 1, overrideAccess: false }),
-    payload.find({ collection: 'destination-categories', limit: 100, sort: 'name', overrideAccess: false }),
-    payload.find({ collection: 'attractions', limit: 500, sort: 'name', depth: 2, overrideAccess: false }),
-  ])
-  return {
-    districts: districts.docs.map(districtView),
-    categories: categories.docs.map(categoryView),
-    attractions: attractions.docs.map(attractionView).filter((item): item is TourismAttraction => item !== null),
+  if (process.env.VERCEL) {
+    return { districts: [], categories: [], attractions: [] }
+  }
+  try {
+    const payload = await getPayloadClient()
+    const [districts, categories, attractions] = await Promise.all([
+      payload.find({ collection: 'districts', limit: 100, sort: 'name', depth: 1, overrideAccess: false }),
+      payload.find({ collection: 'destination-categories', limit: 100, sort: 'name', overrideAccess: false }),
+      payload.find({ collection: 'attractions', limit: 500, sort: 'name', depth: 2, overrideAccess: false }),
+    ])
+    return {
+      districts: districts.docs.map(districtView),
+      categories: categories.docs.map(categoryView),
+      attractions: attractions.docs.map(attractionView).filter((item): item is TourismAttraction => item !== null),
+    }
+  } catch {
+    return { districts: [], categories: [], attractions: [] }
   }
 }
