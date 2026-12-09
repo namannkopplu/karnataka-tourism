@@ -275,7 +275,7 @@ function KAAttractionCard({ place }: { place: KAAttraction }) {
           src={place.image}
           alt={place.name}
           loading="lazy"
-          onError={(e) => { e.currentTarget.src = `/images/districts/${place.districtSlug}.jpg` }}
+          onError={(e) => { e.currentTarget.src = '/images/attraction-placeholder.svg' }}
         />
         <div className="ka-attraction-badges">
           {place.isHiddenGem && <span className="ka-attraction-badge hidden-gem">✦ Hidden Gem</span>}

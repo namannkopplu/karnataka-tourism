@@ -226,7 +226,7 @@ export default function PlannerMap({ itinerary }: { itinerary: GeneratedItinerar
                       src={selectedMarker.slot.attraction.image}
                       alt={selectedMarker.slot.attraction.name}
                       onError={(e) => {
-                        e.currentTarget.src = `/images/districts/${selectedMarker.slot!.attraction.districtSlug}.jpg`
+                        e.currentTarget.src = '/images/attraction-placeholder.svg'
                       }}
                     />
                   </div>

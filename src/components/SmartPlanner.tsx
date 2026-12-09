@@ -971,7 +971,7 @@ export default function SmartPlanner() {
                                   alt={place.name}
                                   loading="lazy"
                                   onError={(e) => {
-                                    e.currentTarget.src = `/images/districts/${place.districtSlug}.jpg`
+                                    e.currentTarget.src = '/images/attraction-placeholder.svg'
                                   }}
                                 />
                                 <span className={`ka-attraction-badge ${place.isHiddenGem ? 'hidden-gem' : 'popular'}`}>
@@ -1307,7 +1307,7 @@ export default function SmartPlanner() {
                               src={slot.attraction.image}
                               alt={slot.attraction.name}
                               onError={(e) => {
-                                e.currentTarget.src = `/images/districts/${slot.attraction.districtSlug}.jpg`
+                                e.currentTarget.src = '/images/attraction-placeholder.svg'
                               }}
                             />
                           </div>
